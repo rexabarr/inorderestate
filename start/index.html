@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Start your will | In Order Estate</title>
+  <meta name="description" content="Answer simple questions in your own words, by typing or speaking. We print your Texas or Pennsylvania will on heavyweight paper and mail it to you. $99.">
+  <script>try{document.documentElement.style.fontSize=localStorage.getItem("ioe-text-size")||""}catch(e){}</script>
+  <link rel="preload" href="/assets/fonts/source-serif-4-normal-300-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-top">
+      <div class="wrap">
+        <div class="text-size" role="group" aria-labelledby="text-size-label" hidden>
+          <span id="text-size-label">Text size</span>
+          <button type="button" data-size="100%" aria-pressed="true">A<span class="visually-hidden"> normal text</span></button>
+          <button type="button" data-size="115%" aria-pressed="false">A+<span class="visually-hidden"> larger text</span></button>
+          <button type="button" data-size="130%" aria-pressed="false">A++<span class="visually-hidden"> largest text</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="wrap header-inner">
+      <a class="logo" href="/">In Order Estate</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/#how">How it works</a>
+        <a href="/start/" aria-current="page">Start your will</a>
+        <a href="/will-vault/">Will Vault</a>
+        <a href="/learn/">Learn</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/contact/">Contact</a>
+      </nav>
+      <a class="header-phone" href="tel:+10000000000">(000) 000-0000</a>
+    </div>
+  </header>
+
+  <main id="main">
+<section class="hero">
+      <div class="wrap measure">
+        <h1 class="display">Start your will</h1>
+        <p class="lead">Answer in your own words. At the end you can review everything, then send it. We place your answers into the will format for your state, print it on heavyweight paper, and mail it to you for $99.</p>
+        <div class="notice" role="note"><p><strong>In Order Estate is not a law firm and does not give legal advice. Our will kit is not a substitute for the advice of an attorney.</strong> We print your answers as you write them. We do not suggest what to write, who to choose, or how to divide your property.</p></div>
+        <p>You can type, or speak your answers using the microphone button, your phone's keyboard microphone, or a dictation app like Wispr Flow.</p>
+        <p class="small">Need help reading or completing the form? Call us at <a href="tel:+10000000000">(000) 000-0000</a>.</p>
+      </div>
+    </section>
+
+    <section class="section bg-tint" aria-labelledby="form-heading">
+      <div class="wrap">
+        <h2 id="form-heading" class="visually-hidden">Will questions</h2>
+        <form id="will-form" class="card form-card" data-source="inorder-will-order" data-steps data-answers data-pay data-save="ioe-will-answers" data-voice>
+          <div class="form-tools" hidden>
+            <p>Your answers are saved only on this device, in this browser, so you can come back later. On a shared computer, clear them when you are done.</p>
+            <button type="button" class="btn btn-secondary btn-small" data-clear>Clear my answers</button>
+          </div>
+
+          <fieldset class="step">
+            <legend>Your state and you</legend>
+            <fieldset class="group">
+              <legend>Which state do you live in? <span class="req">(required)</span></legend>
+              <p class="hint" id="a_will_state-hint">We offer will formats for Texas and Pennsylvania.</p>
+              <div class="options options-row">
+                <label class="option"><input type="radio" name="a_will_state" value="Texas" required aria-describedby="a_will_state-hint">Texas</label>
+                <label class="option"><input type="radio" name="a_will_state" value="Pennsylvania" aria-describedby="a_will_state-hint">Pennsylvania</label>
+              </div>
+            </fieldset>
+            <div class="field"><label for="a_legal_name">Your full legal name <span class="req">(required)</span></label><p class="hint" id="a_legal_name-hint">Your name as it appears on your ID.</p><input type="text" name="a_legal_name" id="a_legal_name" required aria-describedby="a_legal_name-hint" autocomplete="name"></div>
+            <div class="field"><label for="a_county">County you live in <span class="req">(required)</span></label><input type="text" name="a_county" id="a_county" required></div>
+            <div class="field"><label for="a_city">City you live in</label><input type="text" name="a_city" id="a_city" autocomplete="address-level2"></div>
+          </fieldset>
+
+          <fieldset class="step">
+            <legend>Your family</legend>
+            <p class="hint">All questions on this step are optional. Leave blank anything that does not apply.</p>
+            <div class="field"><label for="a_spouse">Spouse's full name</label><input type="text" name="a_spouse" id="a_spouse"></div>
+            <div class="field"><label for="a_children">Children: names and birth dates</label><p class="hint" id="a_children-hint">Write each child's full name and birth date.</p><textarea name="a_children" id="a_children" aria-describedby="a_children-hint"></textarea></div>
+            <div class="field"><label for="a_other_family">Other family you want to name</label><textarea name="a_other_family" id="a_other_family"></textarea></div>
+          </fieldset>
+
+          <fieldset class="step">
+            <legend>Your executor</legend>
+            <div class="field"><label for="a_executor">Executor's full name <span class="req">(required)</span></label><p class="hint" id="a_executor-hint">An executor is the person who handles your estate after you die.</p><input type="text" name="a_executor" id="a_executor" required aria-describedby="a_executor-hint"></div>
+            <div class="field"><label for="a_executor_relationship">Their relationship to you</label><input type="text" name="a_executor_relationship" id="a_executor_relationship"></div>
+            <div class="field"><label for="a_alt_executor">Alternate executor's full name</label><p class="hint" id="a_alt_executor-hint">An alternate executor serves if your executor cannot or will not.</p><input type="text" name="a_alt_executor" id="a_alt_executor" aria-describedby="a_alt_executor-hint"></div>
+          </fieldset>
+
+          <fieldset class="step">
+            <legend>Guardian for minor children</legend>
+            <p class="hint">Leave blank if this does not apply.</p>
+            <div class="field"><label for="a_guardian">Guardian's full name</label><p class="hint" id="a_guardian-hint">A guardian is the person who would care for your children while they are minors, if a guardian is needed.</p><input type="text" name="a_guardian" id="a_guardian" aria-describedby="a_guardian-hint"></div>
+            <div class="field"><label for="a_alt_guardian">Alternate guardian's full name</label><p class="hint" id="a_alt_guardian-hint">An alternate guardian serves if your guardian cannot.</p><input type="text" name="a_alt_guardian" id="a_alt_guardian" aria-describedby="a_alt_guardian-hint"></div>
+          </fieldset>
+
+          <fieldset class="step">
+            <legend>Your wishes</legend>
+            <p class="hint">Write your wishes in your own words. We print them as you write them.</p>
+            <fieldset class="group" data-repeat="3">
+              <legend>Specific gifts</legend>
+              <p class="hint">A specific gift is a particular item, amount of money, or piece of property that you leave to a particular person or organization. Leave blank if this does not apply.</p>
+<fieldset class="gift-row" data-row><legend>Gift 1</legend><div class="gift-grid"><div class="field"><label for="a_gift_what_1">I give</label><input type="text" name="a_gift_what_1" id="a_gift_what_1"></div><div class="field"><label for="a_gift_to_1">To</label><input type="text" name="a_gift_to_1" id="a_gift_to_1"></div></div></fieldset>
+<fieldset class="gift-row" data-row><legend>Gift 2</legend><div class="gift-grid"><div class="field"><label for="a_gift_what_2">I give</label><input type="text" name="a_gift_what_2" id="a_gift_what_2"></div><div class="field"><label for="a_gift_to_2">To</label><input type="text" name="a_gift_to_2" id="a_gift_to_2"></div></div></fieldset>
+<fieldset class="gift-row" data-row><legend>Gift 3</legend><div class="gift-grid"><div class="field"><label for="a_gift_what_3">I give</label><input type="text" name="a_gift_what_3" id="a_gift_what_3"></div><div class="field"><label for="a_gift_to_3">To</label><input type="text" name="a_gift_to_3" id="a_gift_to_3"></div></div></fieldset>
+<fieldset class="gift-row" data-row><legend>Gift 4</legend><div class="gift-grid"><div class="field"><label for="a_gift_what_4">I give</label><input type="text" name="a_gift_what_4" id="a_gift_what_4"></div><div class="field"><label for="a_gift_to_4">To</label><input type="text" name="a_gift_to_4" id="a_gift_to_4"></div></div></fieldset>
+<fieldset class="gift-row" data-row><legend>Gift 5</legend><div class="gift-grid"><div class="field"><label for="a_gift_what_5">I give</label><input type="text" name="a_gift_what_5" id="a_gift_what_5"></div><div class="field"><label for="a_gift_to_5">To</label><input type="text" name="a_gift_to_5" id="a_gift_to_5"></div></div></fieldset>
+<fieldset class="gift-row" data-row><legend>Gift 6</legend><div class="gift-grid"><div class="field"><label for="a_gift_what_6">I give</label><input type="text" name="a_gift_what_6" id="a_gift_what_6"></div><div class="field"><label for="a_gift_to_6">To</label><input type="text" name="a_gift_to_6" id="a_gift_to_6"></div></div></fieldset>
+<fieldset class="gift-row" data-row><legend>Gift 7</legend><div class="gift-grid"><div class="field"><label for="a_gift_what_7">I give</label><input type="text" name="a_gift_what_7" id="a_gift_what_7"></div><div class="field"><label for="a_gift_to_7">To</label><input type="text" name="a_gift_to_7" id="a_gift_to_7"></div></div></fieldset>
+<fieldset class="gift-row" data-row><legend>Gift 8</legend><div class="gift-grid"><div class="field"><label for="a_gift_what_8">I give</label><input type="text" name="a_gift_what_8" id="a_gift_what_8"></div><div class="field"><label for="a_gift_to_8">To</label><input type="text" name="a_gift_to_8" id="a_gift_to_8"></div></div></fieldset>
+<fieldset class="gift-row" data-row><legend>Gift 9</legend><div class="gift-grid"><div class="field"><label for="a_gift_what_9">I give</label><input type="text" name="a_gift_what_9" id="a_gift_what_9"></div><div class="field"><label for="a_gift_to_9">To</label><input type="text" name="a_gift_to_9" id="a_gift_to_9"></div></div></fieldset>
+<fieldset class="gift-row" data-row><legend>Gift 10</legend><div class="gift-grid"><div class="field"><label for="a_gift_what_10">I give</label><input type="text" name="a_gift_what_10" id="a_gift_what_10"></div><div class="field"><label for="a_gift_to_10">To</label><input type="text" name="a_gift_to_10" id="a_gift_to_10"></div></div></fieldset>
+              <button type="button" class="btn btn-secondary btn-small" data-add-row hidden>Add another gift</button>
+            </fieldset>
+            <div class="field"><label for="a_residuary">The rest of my property goes to</label><p class="hint" id="a_residuary-hint">&ldquo;The rest of my property&rdquo; means everything you own that is not listed as a specific gift above.</p><textarea name="a_residuary" id="a_residuary" aria-describedby="a_residuary-hint"></textarea></div>
+            <div class="field"><label for="a_residuary_alt">If that person is not living, it goes to</label><textarea name="a_residuary_alt" id="a_residuary_alt"></textarea></div>
+          </fieldset>
+
+          <fieldset class="step">
+            <legend>Anything else</legend>
+            <div class="field"><label for="a_additional_wishes">Anything else you want your will to say, in your own words</label><p class="hint" id="a_additional_wishes-hint">Optional. We print what you write as you wrote it.</p><textarea name="a_additional_wishes" id="a_additional_wishes" aria-describedby="a_additional_wishes-hint" rows="10"></textarea></div>
+          </fieldset>
+
+          <fieldset class="step">
+            <legend>Mailing and order</legend>
+            <p class="hint">Where should we mail your will kit?</p>
+            <div class="field"><label for="full_name">Full name <span class="req">(required)</span></label><input type="text" name="full_name" id="full_name" required autocomplete="name"></div>
+            <div class="field"><label for="email">Email <span class="req">(required)</span></label><input type="email" name="email" id="email" required autocomplete="email"></div>
+            <div class="field"><label for="phone">Phone</label><input type="tel" name="phone" id="phone" autocomplete="tel"></div>
+            <div class="field"><label for="address">Mailing address <span class="req">(required)</span></label><input type="text" name="address" id="address" required autocomplete="street-address"></div>
+            <div class="field"><label for="city">City <span class="req">(required)</span></label><input type="text" name="city" id="city" required autocomplete="address-level2"></div>
+            <div class="row-2">
+              <div class="field"><label for="state">State <span class="req">(required)</span></label><input type="text" name="state" id="state" required autocomplete="address-level1"></div>
+              <div class="field"><label for="zip">ZIP <span class="req">(required)</span></label><input type="text" name="zip" id="zip" required inputmode="numeric" pattern="[0-9]{5}(-[0-9]{4})?" maxlength="10" autocomplete="postal-code" title="5-digit ZIP code"></div>
+            </div>
+            <div class="field">
+              <label class="check" for="product_vault"><input id="product_vault" name="product_vault" type="checkbox" value="yes" aria-describedby="product_vault-hint"><span>Add Will Vault storage, $525 one-time</span></label>
+              <p class="hint" id="product_vault-hint">After you sign, we keep a scanned copy of your will securely online until a family member needs it. <a href="/will-vault/">About the Will Vault</a> (your answers stay saved).</p>
+            </div>
+            <div class="notice"><p>Will kit: $99. With the Will Vault: $624 total. After you send your answers, we email you a secure link to pay.</p></div>
+            <fieldset class="group">
+              <legend>Please confirm</legend>
+              <div class="field"><label class="check" for="ack-age"><input id="ack-age" name="acknowledged" type="checkbox" value="yes" required data-nosave><span>I am 18 or older and live in the state I selected. <span class="req">(required)</span></span></label></div>
+              <div class="field"><label class="check" for="ack-legal"><input id="ack-legal" name="acknowledged" type="checkbox" value="yes" required data-nosave><span>I understand In Order Estate is not a law firm, does not give legal advice, and this is not a substitute for the advice of an attorney. <span class="req">(required)</span></span></label></div>
+              <div class="field"><label class="check" for="ack-own"><input id="ack-own" name="acknowledged" type="checkbox" value="yes" required data-nosave><span>The answers are my own words and choices. <span class="req">(required)</span></span></label></div>
+            </fieldset>
+          </fieldset>
+
+          <fieldset class="step">
+            <legend>Review and send</legend>
+            <div class="review" data-review>
+              <p>Please read over your answers above before you send them.</p>
+            </div>
+          </fieldset>
+
+          <div class="hp" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+          <div class="form-actions"><button class="btn" type="submit">Send my answers</button></div>
+          <p class="form-note">We print your answers as you wrote them, so please check spelling and names.</p>
+          <div class="status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="section bg-white">
+      <div class="wrap split">
+        <div>
+          <h2>When to talk to an attorney</h2>
+          <p>A will kit is not right for everyone. Please talk to a licensed attorney if any of these apply to you.</p>
+        </div>
+        <ul class="checklist"><li>A blended family</li><li>A business</li><li>Property in more than one state</li><li>A family member with special needs</li><li>A large estate</li><li>You are not sure you understand something</li></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <h2>In Order Estate</h2>
+          <p>Your will, in your own words, placed into a Texas or Pennsylvania format, printed on heavyweight paper and mailed to you. $99.</p>
+          <p><a href="/start/">Start your will</a></p>
+        </div>
+        <div>
+          <h2>Learn</h2>
+          <ul>
+            <li><a href="/learn/">Plain-language guides</a></li>
+            <li><a href="/texas-will/">Texas wills</a></li>
+            <li><a href="/pennsylvania-will/">Pennsylvania wills</a></li>
+            <li><a href="/will-vault/">Will Vault</a></li>
+            <li><a href="/communities/">For communities</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Company</h2>
+          <ul>
+            <li><a href="/faq/">FAQ</a></li>
+            <li><a href="/about/">About</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/accessibility/">Accessibility</a></li>
+            <li><a href="/terms/">Terms</a></li>
+            <li><a href="/privacy/">Privacy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-legal">
+        <p>In Order Estate is not a law firm and does not give legal advice. Our will kit is not a substitute for the advice of an attorney.</p>
+        <p>A Catan Strategy Group service.</p>
+        <p><a href="tel:+10000000000">(000) 000-0000</a> &middot; <a href="mailto:info@inorderestate.com">info@inorderestate.com</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="mobile-bar" aria-label="Quick actions">
+    <a class="btn btn-secondary" href="tel:+10000000000">Call</a>
+    <a class="btn" href="/start/">Start your will</a>
+  </nav>
+  <script src="/assets/js/site.js"></script>
+</body>
+</html>

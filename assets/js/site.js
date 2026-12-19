@@ -3,25 +3,182 @@ const CONFIG = {
   EMAIL: "info@inorderestate.com",
   WEBHOOK_URL: "https://hook.us1.make.com/dwx16lhy53ikb5w11fp2l2b8lru0dpie",
   PAY_LINK: "",
-  QUOTE_URL: "", // for the owner's future pricing system: POST the quote, expects {price} or {price_low, price_high}
 };
-const TEL = "tel:+1" + CONFIG.PHONE.replace(/\D/g, "");
 
 const post = (url, body) => fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body });
-const money = (n) => "$" + Number(n).toLocaleString("en-US");
+// localStorage can throw (private mode, blocked storage); the site must still work without it.
+const store = {
+  get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
+  set: (k, v) => { try { localStorage.setItem(k, v); } catch {} },
+  del: (k) => { try { localStorage.removeItem(k); } catch {} },
+};
+const el = (tag, props) => Object.assign(document.createElement(tag), props);
+
+// Text size control. The saved size is applied before paint by the inline script in each page's head.
+document.querySelectorAll(".text-size").forEach((group) => {
+  const buttons = [...group.querySelectorAll("button[data-size]")];
+  const mark = () => {
+    const now = document.documentElement.style.fontSize || "100%";
+    buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.size === now)));
+  };
+  buttons.forEach((b) => b.addEventListener("click", () => {
+    const size = b.dataset.size === "100%" ? "" : b.dataset.size;
+    document.documentElement.style.fontSize = size;
+    size ? store.set("ioe-text-size", size) : store.del("ioe-text-size");
+    mark();
+  }));
+  mark();
+  group.hidden = false;
+});
+
+document.querySelectorAll("[data-print]").forEach((b) => {
+  b.hidden = false;
+  b.addEventListener("click", () => window.print());
+});
+
+// Inline errors: one message per .field or .group, linked to its inputs with aria-describedby.
+let errId = 0;
+const describe = (f, id, on) => {
+  const ids = new Set((f.getAttribute("aria-describedby") || "").split(" ").filter(Boolean));
+  on ? ids.add(id) : ids.delete(id);
+  ids.size ? f.setAttribute("aria-describedby", [...ids].join(" ")) : f.removeAttribute("aria-describedby");
+};
+const validate = (fields) => {
+  const boxes = new Map();
+  fields.filter((f) => f.willValidate).forEach((f) => {
+    const box = f.closest(".field, .group");
+    if (box) boxes.set(box, [...(boxes.get(box) || []), f]);
+  });
+  let first = null;
+  boxes.forEach((list, box) => {
+    const bad = list.find((f) => !f.checkValidity());
+    let err = box.querySelector(":scope > .field-error");
+    if (!bad) {
+      if (err) { list.forEach((f) => describe(f, err.id, false)); err.remove(); }
+      list.forEach((f) => f.removeAttribute("aria-invalid"));
+      return;
+    }
+    if (!err) box.append(err = el("p", { className: "field-error", id: "err-" + ++errId }));
+    err.textContent = bad.validationMessage;
+    list.forEach((f) => { f.setAttribute("aria-invalid", "true"); describe(f, err.id, true); });
+    first = first || bad;
+  });
+  return first;
+};
+document.addEventListener("input", (e) => {
+  const box = e.target.closest?.(".field, .group");
+  if (box && box.querySelector(":scope > .field-error")) validate([...box.querySelectorAll("input, select, textarea")]);
+});
+document.addEventListener("change", (e) => {
+  const box = e.target.closest?.(".field, .group");
+  if (box && box.querySelector(":scope > .field-error")) validate([...box.querySelectorAll("input, select, textarea")]);
+});
+
+// Save progress on this device only, and restore it on reload.
+document.querySelectorAll("form[data-save]").forEach((form) => {
+  const key = form.dataset.save;
+  const fields = () => [...form.elements].filter((f) => f.name && f.name !== "website" && !f.hasAttribute("data-nosave"));
+  try {
+    const saved = JSON.parse(store.get(key) || "{}");
+    fields().forEach((f) => {
+      if (!(f.name in saved)) return;
+      if (f.type === "radio") f.checked = saved[f.name] === f.value;
+      else if (f.type === "checkbox") f.checked = !!saved[f.name];
+      else f.value = saved[f.name];
+    });
+  } catch {} // unreadable saved data: start fresh
+  const save = () => {
+    const o = {};
+    fields().forEach((f) => {
+      if (f.type === "radio") { if (f.checked) o[f.name] = f.value; }
+      else o[f.name] = f.type === "checkbox" ? f.checked : f.value;
+    });
+    store.set(key, JSON.stringify(o));
+  };
+  form.addEventListener("input", save);
+  form.addEventListener("change", save);
+  const tools = form.querySelector(".form-tools");
+  if (tools) tools.hidden = false;
+  form.querySelector("[data-clear]")?.addEventListener("click", () => {
+    if (!confirm("Clear all your answers from this device? This cannot be undone.")) return;
+    store.del(key);
+    form.reset();
+    form.querySelectorAll("[data-repeat]").forEach((b) => b.refreshRows?.());
+    form.goTo?.(0);
+  });
+});
+
+// Repeating rows (gifts): show the first few, plus any already filled; "Add another" reveals the next.
+document.querySelectorAll("[data-repeat]").forEach((box) => {
+  const rows = [...box.querySelectorAll("[data-row]")];
+  const add = box.querySelector("[data-add-row]");
+  const min = Number(box.dataset.repeat) || 1;
+  const filled = (r) => [...r.querySelectorAll("input, textarea")].some((f) => f.value.trim());
+  box.refreshRows = () => {
+    const last = rows.reduce((m, r, i) => (filled(r) ? i : m), min - 1);
+    rows.forEach((r, i) => { r.hidden = i > last; });
+    add.hidden = last >= rows.length - 1;
+  };
+  add.addEventListener("click", () => {
+    const r = rows.find((x) => x.hidden);
+    r.hidden = false;
+    r.querySelector("input, textarea").focus();
+    add.hidden = !rows.some((x) => x.hidden);
+  });
+  box.refreshRows();
+});
 
 // Multi-step forms: without JS every step shows and the form still works.
+const labelText = (f) => {
+  const src = f.type === "radio" ? f.closest("fieldset").querySelector("legend") : f.labels && f.labels[0];
+  if (!src) return f.name;
+  const c = src.cloneNode(true);
+  c.querySelectorAll(".req, .hint, .visually-hidden").forEach((x) => x.remove());
+  const text = c.textContent.replace(/\s+/g, " ").trim();
+  const row = f.closest("[data-row]");
+  return row ? `${row.querySelector("legend").textContent.trim()}: ${text}` : text;
+};
 document.querySelectorAll("form[data-steps]").forEach((form) => {
   const steps = [...form.querySelectorAll("fieldset.step")];
   const submit = form.querySelector("button[type=submit]");
-  const progress = document.createElement("p");
-  progress.className = "form-progress";
-  const back = Object.assign(document.createElement("button"), { type: "button", className: "btn btn-secondary", textContent: "Back" });
-  const next = Object.assign(document.createElement("button"), { type: "button", className: "btn next", textContent: "Continue" });
+  const review = form.querySelector("[data-review]");
+  const progress = el("p", { className: "form-progress" });
+  const back = el("button", { type: "button", className: "btn btn-secondary", textContent: "Back" });
+  const next = el("button", { type: "button", className: "btn next", textContent: "Continue" });
   submit.before(back, next);
   form.prepend(progress);
   form.classList.add("is-stepped");
   let current = 0;
+
+  const renderReview = () => {
+    review.replaceChildren();
+    steps.slice(0, -1).forEach((step, i) => {
+      const title = step.querySelector("legend").textContent.trim();
+      const dl = el("dl");
+      const seen = new Set();
+      [...step.elements].forEach((f) => {
+        if (!f.name || f.name === "website" || f.closest(".hp") || seen.has(f.name)) return;
+        const row = f.closest("[data-row]");
+        if (row && (row.hidden || ![...row.querySelectorAll("input")].some((x) => x.value.trim()))) return;
+        let value;
+        if (f.type === "radio") {
+          seen.add(f.name);
+          const on = form.querySelector(`input[name="${f.name}"]:checked`);
+          value = on ? on.labels[0].textContent.trim() : "";
+        } else if (f.type === "checkbox") value = f.checked ? "Yes" : "No";
+        else value = f.value.trim();
+        dl.append(el("dt", { textContent: labelText(f) }), el("dd", { textContent: value || "Left blank" }));
+      });
+      const edit = el("button", { type: "button", className: "btn btn-secondary btn-small" });
+      edit.append("Edit", el("span", { className: "visually-hidden", textContent: ` ${title}` }));
+      edit.addEventListener("click", () => show(i, true));
+      const head = el("div", { className: "review-head" });
+      head.append(el("h3", { textContent: title }), edit);
+      const sec = el("section", { className: "review-step" });
+      sec.append(head, dl);
+      review.append(sec);
+    });
+  };
 
   const show = (n, focus) => {
     current = n;
@@ -30,6 +187,7 @@ document.querySelectorAll("form[data-steps]").forEach((form) => {
     back.hidden = n === 0;
     next.hidden = n === steps.length - 1;
     submit.hidden = n !== steps.length - 1;
+    if (review && steps[n].contains(review)) renderReview();
     if (!focus) return;
     const legend = steps[n].querySelector("legend");
     legend.tabIndex = -1;
@@ -37,11 +195,13 @@ document.querySelectorAll("form[data-steps]").forEach((form) => {
     legend.focus({ preventScroll: true });
   };
   const advance = () => {
-    const bad = [...steps[current].elements].find((f) => !f.checkValidity());
-    if (bad) return bad.reportValidity();
+    const bad = validate([...steps[current].elements]);
+    if (bad) return bad.focus();
     show(current + 1, true);
   };
 
+  form.goTo = (n) => show(n, true);
+  form.stepOf = (f) => steps.indexOf(f.closest("fieldset.step"));
   next.addEventListener("click", advance);
   back.addEventListener("click", () => show(current - 1, true));
   // Enter on an earlier step means Continue, not submit. Registered before the submit handler below.
@@ -51,16 +211,70 @@ document.querySelectorAll("form[data-steps]").forEach((form) => {
   show(0, false);
 });
 
+// Voice input: one shared recognizer; buttons appear only where the browser supports it.
+const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (Recognition) {
+  const live = el("p", { className: "visually-hidden" });
+  live.setAttribute("role", "status");
+  document.body.append(live);
+  let rec = null;
+  let active = null;
+  const reset = () => { if (active) active.setAttribute("aria-pressed", "false"); active = null; rec = null; };
+  document.querySelectorAll("form[data-voice]").forEach((form) => {
+    form.querySelectorAll("textarea, input[type=text]:not([inputmode])").forEach((field) => {
+      if (field.closest(".hp") || !field.labels.length) return;
+      const label = field.labels[0];
+      label.id = label.id || field.id + "-label";
+      const btn = el("button", { type: "button", className: "mic", textContent: "Speak your answer" });
+      btn.setAttribute("aria-pressed", "false");
+      btn.setAttribute("aria-describedby", label.id);
+      field.after(btn);
+      btn.addEventListener("click", () => {
+        if (active === btn) { rec.stop(); return; }
+        if (rec) rec.abort();
+        reset();
+        const me = rec = new Recognition();
+        rec.lang = "en-US";
+        rec.continuous = true;
+        rec.interimResults = false;
+        active = btn;
+        btn.setAttribute("aria-pressed", "true");
+        live.textContent = "Listening. Speak now, then press the button again to stop.";
+        rec.onresult = (e) => {
+          for (let i = e.resultIndex; i < e.results.length; i++) {
+            if (!e.results[i].isFinal) continue;
+            const said = e.results[i][0].transcript.trim();
+            field.value = field.value.trim() ? `${field.value.trimEnd()} ${said}` : said;
+            field.dispatchEvent(new Event("input", { bubbles: true }));
+          }
+        };
+        rec.onerror = (e) => {
+          live.textContent = e.error === "not-allowed" || e.error === "service-not-allowed"
+            ? "Microphone access is blocked. You can type your answer instead."
+            : "Sorry, we could not hear that. Please try again or type your answer.";
+        };
+        rec.onend = () => {
+          if (rec !== me) return;
+          if (live.textContent.startsWith("Listening")) live.textContent = "Stopped listening. Please check the words in the box.";
+          reset();
+        };
+        try { rec.start(); } catch { reset(); }
+      });
+    });
+  });
+}
+
 document.querySelectorAll("form[data-source]").forEach((form) => {
   const button = form.querySelector("button[type=submit]");
   const status = form.querySelector(".status");
+  form.noValidate = true; // our inline errors replace the browser bubbles; without JS the browser validates
 
   const done = (text, link) => {
     [...form.children].forEach((c) => { if (c !== status) c.hidden = true; });
     status.classList.remove("error");
     status.textContent = text;
     if (link) {
-      const a = Object.assign(document.createElement("a"), { className: "btn", href: link.href, textContent: link.label });
+      const a = el("a", { className: "btn", href: link.href, textContent: link.label });
       if (link.blank) Object.assign(a, { target: "_blank", rel: "noopener" });
       status.append(document.createElement("br"), a);
     }
@@ -68,29 +282,40 @@ document.querySelectorAll("form[data-source]").forEach((form) => {
     status.focus();
   };
 
-  const succeed = async (body) => {
-    if (form.id === "quote-form" && CONFIG.QUOTE_URL && body) {
-      try {
-        const q = await (await post(CONFIG.QUOTE_URL, body)).json();
-        const price = q.price != null ? money(q.price) : q.price_low != null && q.price_high != null ? `${money(q.price_low)} to ${money(q.price_high)}` : "";
-        if (price) return done(`Your estimated price: ${price}`, { href: TEL, label: "Call to schedule" });
-      } catch {} // pricing is optional; the request already reached us
-    }
+  const succeed = (data) => {
+    if (form.dataset.save) store.del(form.dataset.save);
     if ("pay" in form.dataset) {
-      return CONFIG.PAY_LINK
+      const vault = !!data && data.product === "will-kit+vault";
+      // PAY_LINK is a fixed $99 link, so a Vault order always gets an emailed link for the $624 total.
+      return CONFIG.PAY_LINK && !vault
         ? done("Thank you. Next step: pay $99 securely.", { href: CONFIG.PAY_LINK, label: "Pay $99 securely", blank: true })
-        : done("Thank you. We'll email you a secure link to pay $99, then mail your kit.");
+        : done(`Thank you. We'll email you a secure link to pay ${vault ? "$624" : "$99"}, then send your will to print.`);
     }
     done(form.dataset.success || "Thank you. We received your request and will be in touch soon.");
   };
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    if (!form.reportValidity()) return;
+    const bad = validate([...form.elements]);
+    if (bad) {
+      if (form.goTo && bad.closest("fieldset.step").hidden) form.goTo(form.stepOf(bad));
+      bad.focus();
+      return;
+    }
 
     const data = Object.fromEntries(new FormData(form));
     if (data.website) return succeed(null); // honeypot filled: pretend success, send nothing
     delete data.website;
+    if ("answers" in form.dataset) {
+      // Will content fields (a_*) travel as one JSON string; the Make pipeline maps the top-level names.
+      const answers = {};
+      Object.keys(data).filter((k) => k.startsWith("a_")).forEach((k) => { answers[k.slice(2)] = data[k]; delete data[k]; });
+      data.answers = JSON.stringify(answers);
+    }
+    if (form.elements.product_vault) {
+      data.product = data.product_vault ? "will-kit+vault" : "will-kit";
+      delete data.product_vault;
+    }
 
     button.disabled = true;
     status.classList.remove("error");
@@ -99,10 +324,11 @@ document.querySelectorAll("form[data-source]").forEach((form) => {
     try {
       if (!CONFIG.WEBHOOK_URL) throw new Error("no webhook");
       if (!(await post(CONFIG.WEBHOOK_URL, body)).ok) throw new Error("bad response");
-      await succeed(body);
+      succeed(data);
     } catch {
       status.classList.add("error");
-      status.textContent = `Sorry, your request did not go through. Please call us at ${CONFIG.PHONE}.`;
+      status.textContent = `Sorry, your request did not go through. Please call us at ${CONFIG.PHONE}.` +
+        (form.dataset.save ? " Your answers are still saved on this device." : "");
       button.disabled = false;
     }
   });

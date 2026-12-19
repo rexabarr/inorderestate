@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy | In Order Estate</title>
   <meta name="description" content="How In Order Estate handles the information you send us. Draft, pending legal review.">
+  <script>try{document.documentElement.style.fontSize=localStorage.getItem("ioe-text-size")||""}catch(e){}</script>
   <link rel="preload" href="/assets/fonts/source-serif-4-normal-300-700-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/main.css">
 </head>
@@ -12,12 +13,23 @@
   <a class="skip-link" href="#main">Skip to main content</a>
 
   <header class="site-header">
+    <div class="header-top">
+      <div class="wrap">
+        <div class="text-size" role="group" aria-labelledby="text-size-label" hidden>
+          <span id="text-size-label">Text size</span>
+          <button type="button" data-size="100%" aria-pressed="true">A<span class="visually-hidden"> normal text</span></button>
+          <button type="button" data-size="115%" aria-pressed="false">A+<span class="visually-hidden"> larger text</span></button>
+          <button type="button" data-size="130%" aria-pressed="false">A++<span class="visually-hidden"> largest text</span></button>
+        </div>
+      </div>
+    </div>
     <div class="wrap header-inner">
       <a class="logo" href="/">In Order Estate</a>
       <nav class="site-nav" aria-label="Main">
-        <a href="/cleanouts/">Cleanouts</a>
-        <a href="/wills/">Wills</a>
-        <a href="/partners/">For Realtors</a>
+        <a href="/#how">How it works</a>
+        <a href="/start/">Start your will</a>
+        <a href="/will-vault/">Will Vault</a>
+        <a href="/learn/">Learn</a>
         <a href="/faq/">FAQ</a>
         <a href="/contact/">Contact</a>
       </nav>
@@ -26,7 +38,7 @@
   </header>
 
   <main id="main">
-    <section class="hero">
+<section class="hero">
       <div class="wrap">
         <h1>Privacy</h1>
         <div class="notice" role="note"><p><strong>Draft, pending legal review.</strong></p></div>
@@ -35,13 +47,18 @@
 
     <section class="section bg-white">
       <div class="wrap measure">
-        <h2>What our forms collect</h2>
-        <p>Depending on the form, we collect your name, phone number, email address, how you prefer to be contacted, mailing address, city, state, ZIP code, and the message you write.</p>
-        <p>The cleanout quote form also collects the property address and details about the home, such as how full it is, heavy furniture, odors, cleaning needs and timing. The referral form collects your company and role, and may include a property address.</p>
+        <h2>What we collect</h2>
+        <p>Depending on the form, we collect your name, email address, phone number, mailing address, city, state, ZIP code, and the message you write. Community requests also include your organization name and role.</p>
+        <p>When you order a will kit, we collect your will answers. These can include your county and city, the names of family members, your executor and guardian, the gifts you list, and anything else you choose to write.</p>
+        <p>If you use the Will Vault, we store a scanned copy of your signed will and the names of your release contacts.</p>
         <h2>How we use it</h2>
-        <p>We use this information only to respond to you and to deliver the service you asked for. To price a cleanout, we may use the property address with mapping services to look up the size of the home. Information is stored in our database. We do not sell it.</p>
+        <p>We use this information only to respond to you and to deliver the service you asked for. Your information is stored in our database. We do not sell it.</p>
+        <p>To print and mail your will kit, we send your order details, including your name, mailing address and will answers, to a print-and-mail service that prints and mails the kit for us.</p>
+        <p>Will Vault scans are stored securely online until a copy is released to a release contact or you withdraw it.</p>
+        <h2>Saved on your device</h2>
+        <p>While you answer the will questions, your answers are saved in your browser on your own device, so you can come back later. They are removed when you send them or press Clear my answers. Your text size choice is also saved in your browser.</p>
         <h2>Payments</h2>
-        <p>Will kit payments are made through a secure payment link run by a payment provider. Your card details go to that provider.</p>
+        <p>Payments are made through a secure payment link run by a payment provider. Your card details go to that provider.</p>
         <h2>Cookies</h2>
         <p>We do not use advertising or tracking cookies.</p>
         <h2>Deletion</h2>
@@ -54,30 +71,35 @@
     <div class="wrap">
       <div class="footer-grid">
         <div>
-          <h2>Cleanouts</h2>
-          <p>Full home cleanouts in Houston and its suburbs, and in Philadelphia and suburbs within 50 miles.</p>
-          <p><a href="/cleanouts/#quote">Get a free quote</a></p>
+          <h2>In Order Estate</h2>
+          <p>Your will, in your own words, placed into a Texas or Pennsylvania format, printed on heavyweight paper and mailed to you. $99.</p>
+          <p><a href="/start/">Start your will</a></p>
         </div>
         <div>
-          <h2>Wills</h2>
-          <p>A $99 blank will kit for Texas and Pennsylvania residents, mailed to you.</p>
-          <p><a href="/wills/">See the will kit</a></p>
+          <h2>Learn</h2>
+          <ul>
+            <li><a href="/learn/">Plain-language guides</a></li>
+            <li><a href="/texas-will/">Texas wills</a></li>
+            <li><a href="/pennsylvania-will/">Pennsylvania wills</a></li>
+            <li><a href="/will-vault/">Will Vault</a></li>
+            <li><a href="/communities/">For communities</a></li>
+          </ul>
         </div>
         <div>
           <h2>Company</h2>
           <ul>
-            <li><a href="/partners/">For Realtors</a></li>
             <li><a href="/faq/">FAQ</a></li>
             <li><a href="/about/">About</a></li>
             <li><a href="/contact/">Contact</a></li>
+            <li><a href="/accessibility/">Accessibility</a></li>
             <li><a href="/terms/">Terms</a></li>
             <li><a href="/privacy/">Privacy</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-legal">
-        <p>In Order Estate is not a law firm and does not give legal advice. Will kits are not a substitute for the advice of an attorney.</p>
-        <p>Licensed and insured. A Catan Strategy Group service.</p>
+        <p>In Order Estate is not a law firm and does not give legal advice. Our will kit is not a substitute for the advice of an attorney.</p>
+        <p>A Catan Strategy Group service.</p>
         <p><a href="tel:+10000000000">(000) 000-0000</a> &middot; <a href="mailto:info@inorderestate.com">info@inorderestate.com</a></p>
       </div>
     </div>
@@ -85,7 +107,8 @@
 
   <nav class="mobile-bar" aria-label="Quick actions">
     <a class="btn btn-secondary" href="tel:+10000000000">Call</a>
-    <a class="btn" href="/cleanouts/#quote">Free quote</a>
+    <a class="btn" href="/start/">Start your will</a>
   </nav>
+  <script src="/assets/js/site.js"></script>
 </body>
 </html>

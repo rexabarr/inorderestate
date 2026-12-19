@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contact | In Order Estate</title>
   <meta name="description" content="Call, email or send a message to In Order Estate.">
+  <script>try{document.documentElement.style.fontSize=localStorage.getItem("ioe-text-size")||""}catch(e){}</script>
   <link rel="preload" href="/assets/fonts/source-serif-4-normal-300-700-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/main.css">
 </head>
@@ -12,12 +13,23 @@
   <a class="skip-link" href="#main">Skip to main content</a>
 
   <header class="site-header">
+    <div class="header-top">
+      <div class="wrap">
+        <div class="text-size" role="group" aria-labelledby="text-size-label" hidden>
+          <span id="text-size-label">Text size</span>
+          <button type="button" data-size="100%" aria-pressed="true">A<span class="visually-hidden"> normal text</span></button>
+          <button type="button" data-size="115%" aria-pressed="false">A+<span class="visually-hidden"> larger text</span></button>
+          <button type="button" data-size="130%" aria-pressed="false">A++<span class="visually-hidden"> largest text</span></button>
+        </div>
+      </div>
+    </div>
     <div class="wrap header-inner">
       <a class="logo" href="/">In Order Estate</a>
       <nav class="site-nav" aria-label="Main">
-        <a href="/cleanouts/">Cleanouts</a>
-        <a href="/wills/">Wills</a>
-        <a href="/partners/">For Realtors</a>
+        <a href="/#how">How it works</a>
+        <a href="/start/">Start your will</a>
+        <a href="/will-vault/">Will Vault</a>
+        <a href="/learn/">Learn</a>
         <a href="/faq/">FAQ</a>
         <a href="/contact/" aria-current="page">Contact</a>
       </nav>
@@ -26,10 +38,10 @@
   </header>
 
   <main id="main">
-    <section class="hero">
+<section class="hero">
       <div class="wrap">
         <h1 class="display">Talk to us</h1>
-        <p class="lead">Call, write, or use the form. If you need a cleanout price, the <a href="/cleanouts/#quote">quote form</a> is the fastest way.</p>
+        <p class="lead">Call, write, or use the form. If you need help reading or completing the will questions, please call.</p>
       </div>
     </section>
 
@@ -39,17 +51,18 @@
           <ul class="rule-list compact">
             <li><strong>Phone</strong><br><a href="tel:+10000000000">(000) 000-0000</a></li>
             <li><strong>Email</strong><br><a href="mailto:info@inorderestate.com">info@inorderestate.com</a></li>
-            <li><strong>Areas served</strong><br>Houston and suburbs. Philadelphia and suburbs within 50 miles.</li>
+            <li><strong>States</strong><br>Will kits for Texas and Pennsylvania residents.</li>
           </ul>
+          <div class="notice" role="note"><p><strong>In Order Estate is not a law firm and does not give legal advice. Our will kit is not a substitute for the advice of an attorney.</strong></p></div>
         </div>
         <div>
           <form id="contact-form" class="card form-card" data-source="inorder-contact" data-success="Thank you. We received your message and will reply soon.">
             <h2>Send a message</h2>
             <p class="muted">Please do not send private documents or account numbers through this form.</p>
-            <div class="field"><label for="c-full_name">Name *</label><input id="c-full_name" name="full_name" type="text" required autocomplete="name"></div>
-            <div class="field"><label for="c-email">Email *</label><input id="c-email" name="email" type="email" required autocomplete="email"></div>
-            <div class="field"><label for="c-phone">Phone</label><input id="c-phone" name="phone" type="tel" autocomplete="tel"></div>
-            <div class="field"><label for="c-message">Message *</label><textarea id="c-message" name="message" required></textarea></div>
+            <div class="field"><label for="c-full_name">Name <span class="req">(required)</span></label><input type="text" id="c-full_name" name="full_name" required autocomplete="name"></div>
+            <div class="field"><label for="c-email">Email <span class="req">(required)</span></label><input type="email" id="c-email" name="email" required autocomplete="email"></div>
+            <div class="field"><label for="c-phone">Phone</label><input type="tel" id="c-phone" name="phone" autocomplete="tel"></div>
+            <div class="field"><label for="c-message">Message <span class="req">(required)</span></label><textarea id="c-message" name="message" required></textarea></div>
             <div class="hp" aria-hidden="true"><label for="c-website">Leave this field empty</label><input id="c-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
             <div class="form-actions"><button class="btn" type="submit">Send message</button></div>
             <div class="status" role="status" aria-live="polite"></div>
@@ -63,30 +76,35 @@
     <div class="wrap">
       <div class="footer-grid">
         <div>
-          <h2>Cleanouts</h2>
-          <p>Full home cleanouts in Houston and its suburbs, and in Philadelphia and suburbs within 50 miles.</p>
-          <p><a href="/cleanouts/#quote">Get a free quote</a></p>
+          <h2>In Order Estate</h2>
+          <p>Your will, in your own words, placed into a Texas or Pennsylvania format, printed on heavyweight paper and mailed to you. $99.</p>
+          <p><a href="/start/">Start your will</a></p>
         </div>
         <div>
-          <h2>Wills</h2>
-          <p>A $99 blank will kit for Texas and Pennsylvania residents, mailed to you.</p>
-          <p><a href="/wills/">See the will kit</a></p>
+          <h2>Learn</h2>
+          <ul>
+            <li><a href="/learn/">Plain-language guides</a></li>
+            <li><a href="/texas-will/">Texas wills</a></li>
+            <li><a href="/pennsylvania-will/">Pennsylvania wills</a></li>
+            <li><a href="/will-vault/">Will Vault</a></li>
+            <li><a href="/communities/">For communities</a></li>
+          </ul>
         </div>
         <div>
           <h2>Company</h2>
           <ul>
-            <li><a href="/partners/">For Realtors</a></li>
             <li><a href="/faq/">FAQ</a></li>
             <li><a href="/about/">About</a></li>
             <li><a href="/contact/">Contact</a></li>
+            <li><a href="/accessibility/">Accessibility</a></li>
             <li><a href="/terms/">Terms</a></li>
             <li><a href="/privacy/">Privacy</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-legal">
-        <p>In Order Estate is not a law firm and does not give legal advice. Will kits are not a substitute for the advice of an attorney.</p>
-        <p>Licensed and insured. A Catan Strategy Group service.</p>
+        <p>In Order Estate is not a law firm and does not give legal advice. Our will kit is not a substitute for the advice of an attorney.</p>
+        <p>A Catan Strategy Group service.</p>
         <p><a href="tel:+10000000000">(000) 000-0000</a> &middot; <a href="mailto:info@inorderestate.com">info@inorderestate.com</a></p>
       </div>
     </div>
@@ -94,7 +112,7 @@
 
   <nav class="mobile-bar" aria-label="Quick actions">
     <a class="btn btn-secondary" href="tel:+10000000000">Call</a>
-    <a class="btn" href="/cleanouts/#quote">Free quote</a>
+    <a class="btn" href="/start/">Start your will</a>
   </nav>
   <script src="/assets/js/site.js"></script>
 </body>
