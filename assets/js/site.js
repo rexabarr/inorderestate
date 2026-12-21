@@ -218,6 +218,16 @@ document.querySelectorAll(".sentence[data-reveal]").forEach((box) => {
     });
     if (f.tagName === "SELECT") f.addEventListener("change", () => show(i + 1, true));
     f.addEventListener("blur", () => show(i + 1, false)); // never steals focus from wherever the visitor went
+    if (!f.required && f.tagName !== "SELECT") {
+      const hint = f.placeholder;
+      const mark = (e) => {
+        if (e.type === "blur") f.dataset.touched = "1";
+        f.placeholder = !f.value.trim() && f.dataset.touched ? "None" : hint;
+        if (f.tagName !== "TEXTAREA") fit(f);
+      };
+      f.addEventListener("blur", mark);
+      f.addEventListener("input", mark);
+    }
   });
   box.restart();
 });
@@ -269,7 +279,7 @@ document.querySelectorAll("form[data-steps]").forEach((form) => {
         } else if (f.type === "checkbox") value = f.checked ? "Yes" : "No";
         else if (f.tagName === "SELECT") value = f.value ? f.selectedOptions[0].text : "";
         else value = f.value.trim();
-        dl.append(el("dt", { textContent: labelText(f) }), el("dd", { textContent: value || "Left blank" }));
+        dl.append(el("dt", { textContent: labelText(f) }), el("dd", { textContent: value || "None" }));
       });
       const edit = el("button", { type: "button", className: "btn btn-secondary btn-small" });
       edit.append("Edit", el("span", { className: "visually-hidden", textContent: ` ${title}` }));
@@ -414,7 +424,11 @@ document.querySelectorAll("form[data-source]").forEach((form) => {
     if ("answers" in form.dataset) {
       // Will content fields (a_*) travel as one JSON string; the Make pipeline maps the top-level names.
       const answers = {};
-      Object.keys(data).filter((k) => k.startsWith("a_")).forEach((k) => { answers[k.slice(2)] = data[k]; delete data[k]; });
+      Object.keys(data).filter((k) => k.startsWith("a_")).forEach((k) => {
+        const v = data[k].trim();
+        if (v || !k.startsWith("a_gift_")) answers[k.slice(2)] = v || "None";
+        delete data[k];
+      });
       data.answers = JSON.stringify(answers);
     }
     if (form.elements.share_consent) data.share_consent = form.elements.share_consent.checked && !navigator.globalPrivacyControl ? "yes" : "no";
