@@ -73,7 +73,7 @@ const describe = (f, id, on) => {
 const validate = (fields) => {
   const boxes = new Map();
   fields.filter((f) => f.willValidate).forEach((f) => {
-    const box = f.closest(".field, .group");
+    const box = f.closest(".field, .group, .blank");
     if (box) boxes.set(box, [...(boxes.get(box) || []), f]);
   });
   let first = null;
@@ -85,7 +85,7 @@ const validate = (fields) => {
       list.forEach((f) => f.removeAttribute("aria-invalid"));
       return;
     }
-    if (!err) box.append(err = el("p", { className: "field-error", id: "err-" + ++errId }));
+    if (!err) box.append(err = el(box.tagName === "SPAN" ? "span" : "p", { className: "field-error", id: "err-" + ++errId }));
     err.textContent = bad.validationMessage;
     list.forEach((f) => { f.setAttribute("aria-invalid", "true"); describe(f, err.id, true); });
     first = first || bad;
@@ -93,11 +93,11 @@ const validate = (fields) => {
   return first;
 };
 document.addEventListener("input", (e) => {
-  const box = e.target.closest?.(".field, .group");
+  const box = e.target.closest?.(".field, .group, .blank");
   if (box && box.querySelector(":scope > .field-error")) validate([...box.querySelectorAll("input, select, textarea")]);
 });
 document.addEventListener("change", (e) => {
-  const box = e.target.closest?.(".field, .group");
+  const box = e.target.closest?.(".field, .group, .blank");
   if (box && box.querySelector(":scope > .field-error")) validate([...box.querySelectorAll("input, select, textarea")]);
 });
 
@@ -131,6 +131,7 @@ document.querySelectorAll("form[data-save]").forEach((form) => {
     store.del(key);
     form.reset();
     form.querySelectorAll("[data-repeat]").forEach((b) => b.refreshRows?.());
+    form.querySelectorAll(".sentence").forEach((b) => b.restart?.());
     form.goTo?.(0);
   });
 });
@@ -155,15 +156,87 @@ document.querySelectorAll("[data-repeat]").forEach((box) => {
   box.refreshRows();
 });
 
+// A Global Privacy Control signal from the browser means "do not share": the privacy policy promises it.
+if (navigator.globalPrivacyControl) document.querySelectorAll("#share_consent").forEach((box) => {
+  box.checked = false;
+  box.disabled = true;
+  box.closest(".field").append(el("p", { className: "hint", textContent: "Your browser's privacy setting is on, so we will not share your information." }));
+});
+
+// Fill-in-the-sentence forms. Every blank is in the HTML and visible; JS hides the later ones on load,
+// so a failed script still leaves a working form. Revealing never re-hides anything.
+const sizer = el("span", { className: "blank-sizer" });
+sizer.setAttribute("aria-hidden", "true");
+document.body.append(sizer);
+const fit = (f) => {
+  if (f.tagName === "TEXTAREA" || !f.offsetParent) return;
+  const cs = getComputedStyle(f);
+  sizer.style.font = cs.font;
+  sizer.style.letterSpacing = cs.letterSpacing;
+  sizer.textContent = (f.tagName === "SELECT" ? f.selectedOptions[0]?.text : f.value) || f.placeholder || "";
+  const pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + (f.tagName === "SELECT" ? 28 : 0);
+  const max = f.closest(".sentence").clientWidth;
+  f.style.width = `${Math.min(sizer.offsetWidth + pad + 5, max)}px`;
+};
+const fitAll = () => document.querySelectorAll(".sentence input, .sentence select").forEach(fit);
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.querySelectorAll(".sentence[data-reveal]").forEach((box) => {
+  const parts = [...box.querySelectorAll(":scope > .blank")];
+  const field = (p) => p.querySelector("input, select, textarea");
+  let upto;
+  const typeIn = (p) => {
+    const w = p.querySelector(".words");
+    if (!w || reduceMotion) return;
+    const words = (w.dataset.text ??= w.textContent).split(" ");
+    w.textContent = "";
+    words.forEach((word, i) => setTimeout(() => { w.textContent = words.slice(0, i + 1).join(" "); }, i * 70));
+  };
+  const show = (i, focus) => {
+    if (!parts[i]) return;
+    if (i > upto) {
+      for (let k = upto + 1; k <= i; k++) { parts[k].hidden = false; fit(field(parts[k])); }
+      typeIn(parts[i]);
+      upto = i;
+    }
+    if (focus) field(parts[i]).focus();
+  };
+  box.restart = () => {
+    // Show everything up to the first blank after the last answered one (saved answers come back visible).
+    const last = parts.reduce((m, p, i) => (field(p).value.trim() ? i : m), -1);
+    upto = reduceMotion ? parts.length - 1 : Math.min(last + 1, parts.length - 1);
+    parts.forEach((p, i) => { p.hidden = i > upto; });
+  };
+  box.revealAll = () => show(parts.length - 1, false);
+  parts.forEach((p, i) => {
+    const f = field(p);
+    f.addEventListener("keydown", (e) => {
+      if (i === parts.length - 1) return; // last blank: Enter continues the form, Tab moves on as usual
+      if ((e.key === "Enter" && f.tagName !== "TEXTAREA") || (e.key === "Tab" && !e.shiftKey && i === upto)) {
+        e.preventDefault();
+        show(i + 1, true);
+      }
+    });
+    if (f.tagName === "SELECT") f.addEventListener("change", () => show(i + 1, true));
+    f.addEventListener("blur", () => show(i + 1, false)); // never steals focus from wherever the visitor went
+  });
+  box.restart();
+});
+document.addEventListener("input", (e) => { if (e.target.closest?.(".sentence")) fit(e.target); });
+addEventListener("resize", fitAll);
+document.fonts?.ready.then(fitAll);
+document.querySelectorAll(".text-size button").forEach((b) => b.addEventListener("click", fitAll));
+fitAll();
+
 // Multi-step forms: without JS every step shows and the form still works.
 const labelText = (f) => {
+  if (f.getAttribute("aria-label")) return f.getAttribute("aria-label");
   const src = f.type === "radio" ? f.closest("fieldset").querySelector("legend") : f.labels && f.labels[0];
   if (!src) return f.name;
   const c = src.cloneNode(true);
   c.querySelectorAll(".req, .hint, .visually-hidden").forEach((x) => x.remove());
   const text = c.textContent.replace(/\s+/g, " ").trim();
-  const row = f.closest("[data-row]");
-  return row ? `${row.querySelector("legend").textContent.trim()}: ${text}` : text;
+  const legend = f.closest("[data-row]")?.querySelector("legend");
+  return legend ? `${legend.textContent.trim()}: ${text}` : text;
 };
 document.querySelectorAll("form[data-steps]").forEach((form) => {
   const steps = [...form.querySelectorAll("fieldset.step")];
@@ -187,12 +260,14 @@ document.querySelectorAll("form[data-steps]").forEach((form) => {
         if (!f.name || f.name === "website" || f.closest(".hp") || seen.has(f.name)) return;
         const row = f.closest("[data-row]");
         if (row && (row.hidden || ![...row.querySelectorAll("input")].some((x) => x.value.trim()))) return;
+        if (f.type === "checkbox" && f.hasAttribute("data-nosave")) return;
         let value;
         if (f.type === "radio") {
           seen.add(f.name);
           const on = form.querySelector(`input[name="${f.name}"]:checked`);
           value = on ? on.labels[0].textContent.trim() : "";
         } else if (f.type === "checkbox") value = f.checked ? "Yes" : "No";
+        else if (f.tagName === "SELECT") value = f.value ? f.selectedOptions[0].text : "";
         else value = f.value.trim();
         dl.append(el("dt", { textContent: labelText(f) }), el("dd", { textContent: value || "Left blank" }));
       });
@@ -215,6 +290,7 @@ document.querySelectorAll("form[data-steps]").forEach((form) => {
     next.hidden = n === steps.length - 1;
     submit.hidden = n !== steps.length - 1;
     if (review && steps[n].contains(review)) renderReview();
+    fitAll(); // blanks on a hidden step could not be measured
     if (!focus) return;
     const legend = steps[n].querySelector("legend");
     legend.tabIndex = -1;
@@ -222,6 +298,7 @@ document.querySelectorAll("form[data-steps]").forEach((form) => {
     legend.focus({ preventScroll: true });
   };
   const advance = () => {
+    steps[current].querySelectorAll(".sentence").forEach((b) => b.revealAll?.());
     const bad = validate([...steps[current].elements]);
     if (bad) return bad.focus();
     show(current + 1, true);
@@ -249,12 +326,12 @@ if (Recognition) {
   const reset = () => { if (active) active.setAttribute("aria-pressed", "false"); active = null; rec = null; };
   document.querySelectorAll("form[data-voice]").forEach((form) => {
     form.querySelectorAll("textarea, input[type=text]:not([inputmode])").forEach((field) => {
-      if (field.closest(".hp") || !field.labels.length) return;
-      const label = field.labels[0];
-      label.id = label.id || field.id + "-label";
+      if (field.closest(".hp") || (field.closest(".sentence") && field.tagName !== "TEXTAREA")) return;
+      const name = field.getAttribute("aria-label") || field.labels[0]?.textContent.trim();
+      if (!name) return;
       const btn = el("button", { type: "button", className: "mic", textContent: "Speak your answer" });
       btn.setAttribute("aria-pressed", "false");
-      btn.setAttribute("aria-describedby", label.id);
+      btn.append(el("span", { className: "visually-hidden", textContent: `: ${name}` }));
       field.after(btn);
       btn.addEventListener("click", () => {
         if (active === btn) { rec.stop(); return; }
@@ -325,12 +402,14 @@ document.querySelectorAll("form[data-source]").forEach((form) => {
     const bad = validate([...form.elements]);
     if (bad) {
       if (form.goTo && bad.closest("fieldset.step").hidden) form.goTo(form.stepOf(bad));
+      bad.closest(".sentence")?.revealAll?.();
       bad.focus();
       return;
     }
 
     const data = Object.fromEntries(new FormData(form));
-    if (data.website) return succeed(null); // honeypot filled: pretend success, send nothing
+    // Bot checks: honeypot filled, or sent within 3 seconds of load. Pretend success, send nothing.
+    if (data.website || performance.now() < 3000) return succeed(null);
     delete data.website;
     if ("answers" in form.dataset) {
       // Will content fields (a_*) travel as one JSON string; the Make pipeline maps the top-level names.
@@ -338,6 +417,7 @@ document.querySelectorAll("form[data-source]").forEach((form) => {
       Object.keys(data).filter((k) => k.startsWith("a_")).forEach((k) => { answers[k.slice(2)] = data[k]; delete data[k]; });
       data.answers = JSON.stringify(answers);
     }
+    if (form.elements.share_consent) data.share_consent = form.elements.share_consent.checked && !navigator.globalPrivacyControl ? "yes" : "no";
     if ("pay" in form.dataset) data.product = orgCode ? `${plan.product}:${orgCode}` : plan.product;
 
     button.disabled = true;

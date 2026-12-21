@@ -379,3 +379,23 @@ p.hint { margin: 0 0 8px; }
 
 .feature-photo { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: var(--radius-lg); }
 .eyebrow { margin: 0 0 12px; font-weight: 700; color: var(--green); }
+
+/* Fill-in-the-sentence forms: blanks are underlines that sit in the sentence */
+.sentence { margin: 0 0 20px; font-size: clamp(1.0625rem, 0.9rem + 0.6vw, 1.3125rem); line-height: 2.1; }
+.form-card .sentence input,
+.form-card .sentence select {
+  display: inline-block; width: 8ch; max-width: 100%; min-height: 0; margin: 0; padding: 0 1px;
+  font: inherit; line-height: 1.5; vertical-align: baseline; color: var(--ink);
+  background: transparent; border: 0; border-bottom: 2px solid var(--ink-soft); border-radius: 0;
+}
+.form-card .sentence select { padding-right: 4px; cursor: pointer; }
+.form-card .sentence input:focus-visible,
+.form-card .sentence select:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; border-bottom-color: var(--green); }
+.form-card .sentence input[aria-invalid="true"],
+.form-card .sentence select[aria-invalid="true"] { border-bottom-color: var(--error); }
+.sentence ::placeholder { color: var(--ink-soft); opacity: 1; }
+.sentence textarea { display: block; margin: 4px 0 16px; line-height: 1.5; }
+.sentence .field-error { display: block; line-height: 1.4; }
+.sentence .mic { display: flex; margin: -8px 0 16px; line-height: 1.2; }
+.sentence.gift-row { border-top: 1px solid var(--line); padding-top: 8px; margin-bottom: 8px; }
+.blank-sizer { position: absolute; top: 0; left: -9999px; visibility: hidden; white-space: pre; }

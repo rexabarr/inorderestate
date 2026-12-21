@@ -58,40 +58,44 @@
           </div>
 
           <fieldset class="step">
-            <legend>Your state and you</legend>
-            <fieldset class="group">
-              <legend>Which state do you live in? <span class="req">(required)</span></legend>
-              <p class="hint" id="a_will_state-hint">These are the states we serve today. We are adding more over time.</p>
-              <div class="options options-row">
-                <label class="option"><input type="radio" name="a_will_state" value="Texas" required aria-describedby="a_will_state-hint">Texas</label>
-                <label class="option"><input type="radio" name="a_will_state" value="Pennsylvania" aria-describedby="a_will_state-hint">Pennsylvania</label>
-              </div>
-            </fieldset>
-            <div class="field"><label for="a_legal_name">Your full legal name <span class="req">(required)</span></label><p class="hint" id="a_legal_name-hint">Your name as it appears on your ID.</p><input type="text" name="a_legal_name" id="a_legal_name" required aria-describedby="a_legal_name-hint" autocomplete="name"></div>
-            <div class="field"><label for="a_county">County you live in <span class="req">(required)</span></label><input type="text" name="a_county" id="a_county" required></div>
-            <div class="field"><label for="a_city">City you live in</label><input type="text" name="a_city" id="a_city" autocomplete="address-level2"></div>
+            <legend>You</legend>
+            <p class="hint">Fill in the blanks. Your state, name and county are required.</p>
+            <div class="sentence" data-reveal>
+              <span class="blank"><span class="words">I live in</span> <select name="a_will_state" id="a_will_state" required aria-label="The state you live in"><option value="" disabled selected>choose one</option><option value="Texas">Texas</option><option value="Pennsylvania">Pennsylvania</option></select>.</span>
+              <span class="blank"><span class="words">My full legal name is</span> <input type="text" name="a_legal_name" id="a_legal_name" required aria-label="Your full legal name" placeholder="as it appears on your ID" autocomplete="name">,</span>
+              <span class="blank"><span class="words">and I live in</span> <input type="text" name="a_county" id="a_county" required aria-label="The county you live in" placeholder="county name"></span>
+              <span class="blank"><span class="words">County, in the city of</span> <input type="text" name="a_city" id="a_city" aria-label="The city you live in" placeholder="city" autocomplete="address-level2">.</span>
+            </div>
+            <p class="hint">These are the states we serve today. We are adding more over time.</p>
           </fieldset>
 
           <fieldset class="step">
             <legend>Your family</legend>
-            <p class="hint">All questions on this step are optional. Leave blank anything that does not apply.</p>
-            <div class="field"><label for="a_spouse">Spouse's full name</label><input type="text" name="a_spouse" id="a_spouse"></div>
-            <div class="field"><label for="a_children">Children: names and birth dates</label><p class="hint" id="a_children-hint">Write each child's full name and birth date.</p><textarea name="a_children" id="a_children" aria-describedby="a_children-hint"></textarea></div>
-            <div class="field"><label for="a_other_family">Other family you want to name</label><textarea name="a_other_family" id="a_other_family"></textarea></div>
+            <p class="hint">Everything on this step is optional. Leave blank anything that does not apply.</p>
+            <div class="sentence" data-reveal>
+              <span class="blank"><span class="words">My spouse's full name is</span> <input type="text" name="a_spouse" id="a_spouse" aria-label="Your spouse's full name" placeholder="spouse's name">.</span>
+              <span class="blank"><span class="words">My children, with their full names and birth dates, are:</span><textarea name="a_children" id="a_children" aria-label="Your children's full names and birth dates" rows="4"></textarea></span>
+              <span class="blank"><span class="words">Other family I want to name:</span><textarea name="a_other_family" id="a_other_family" aria-label="Other family you want to name" rows="4"></textarea></span>
+            </div>
           </fieldset>
 
           <fieldset class="step">
             <legend>Your executor</legend>
-            <div class="field"><label for="a_executor">Executor's full name <span class="req">(required)</span></label><p class="hint" id="a_executor-hint">An executor is the person who handles your estate after you die.</p><input type="text" name="a_executor" id="a_executor" required aria-describedby="a_executor-hint"></div>
-            <div class="field"><label for="a_executor_relationship">Their relationship to you</label><input type="text" name="a_executor_relationship" id="a_executor_relationship"></div>
-            <div class="field"><label for="a_alt_executor">Alternate executor's full name</label><p class="hint" id="a_alt_executor-hint">An alternate executor serves if your executor cannot or will not.</p><input type="text" name="a_alt_executor" id="a_alt_executor" aria-describedby="a_alt_executor-hint"></div>
+            <p class="hint">An executor is the person who handles your estate after you die. The executor's name is required. An alternate serves if your executor cannot or will not.</p>
+            <div class="sentence" data-reveal>
+              <span class="blank"><span class="words">I want</span> <input type="text" name="a_executor" id="a_executor" required aria-label="Your executor's full name" placeholder="full name">,</span>
+              <span class="blank"><span class="words">my</span> <input type="text" name="a_executor_relationship" id="a_executor_relationship" aria-label="Your executor's relationship to you" placeholder="relationship, like daughter">,</span>
+              <span class="blank"><span class="words">to be my executor. If they cannot serve, I want</span> <input type="text" name="a_alt_executor" id="a_alt_executor" aria-label="Your alternate executor's full name" placeholder="full name"> to serve instead.</span>
+            </div>
           </fieldset>
 
           <fieldset class="step">
             <legend>Guardian for minor children</legend>
-            <p class="hint">Leave blank if this does not apply.</p>
-            <div class="field"><label for="a_guardian">Guardian's full name</label><p class="hint" id="a_guardian-hint">A guardian is the person who would care for your children while they are minors, if a guardian is needed.</p><input type="text" name="a_guardian" id="a_guardian" aria-describedby="a_guardian-hint"></div>
-            <div class="field"><label for="a_alt_guardian">Alternate guardian's full name</label><p class="hint" id="a_alt_guardian-hint">An alternate guardian serves if your guardian cannot.</p><input type="text" name="a_alt_guardian" id="a_alt_guardian" aria-describedby="a_alt_guardian-hint"></div>
+            <p class="hint">A guardian is the person who would care for your children while they are minors, if a guardian is needed. Leave blank if this does not apply.</p>
+            <div class="sentence" data-reveal>
+              <span class="blank"><span class="words">If my children need a guardian while they are minors, I want</span> <input type="text" name="a_guardian" id="a_guardian" aria-label="Guardian's full name" placeholder="full name"></span>
+              <span class="blank"><span class="words">to care for them. If they cannot, I want</span> <input type="text" name="a_alt_guardian" id="a_alt_guardian" aria-label="Alternate guardian's full name" placeholder="full name">.</span>
+            </div>
           </fieldset>
 
           <fieldset class="step">
@@ -100,38 +104,44 @@
             <fieldset class="group" data-repeat="3">
               <legend>Specific gifts</legend>
               <p class="hint">A specific gift is a particular item, amount of money, or piece of property that you leave to a particular person or organization. Leave blank if this does not apply.</p>
-<fieldset class="gift-row" data-row><legend>Gift 1</legend><div class="gift-grid"><div class="field"><label for="a_gift_what_1">I give</label><input type="text" name="a_gift_what_1" id="a_gift_what_1"></div><div class="field"><label for="a_gift_to_1">To</label><input type="text" name="a_gift_to_1" id="a_gift_to_1"></div></div></fieldset>
-<fieldset class="gift-row" data-row><legend>Gift 2</legend><div class="gift-grid"><div class="field"><label for="a_gift_what_2">I give</label><input type="text" name="a_gift_what_2" id="a_gift_what_2"></div><div class="field"><label for="a_gift_to_2">To</label><input type="text" name="a_gift_to_2" id="a_gift_to_2"></div></div></fieldset>
-<fieldset class="gift-row" data-row><legend>Gift 3</legend><div class="gift-grid"><div class="field"><label for="a_gift_what_3">I give</label><input type="text" name="a_gift_what_3" id="a_gift_what_3"></div><div class="field"><label for="a_gift_to_3">To</label><input type="text" name="a_gift_to_3" id="a_gift_to_3"></div></div></fieldset>
-<fieldset class="gift-row" data-row><legend>Gift 4</legend><div class="gift-grid"><div class="field"><label for="a_gift_what_4">I give</label><input type="text" name="a_gift_what_4" id="a_gift_what_4"></div><div class="field"><label for="a_gift_to_4">To</label><input type="text" name="a_gift_to_4" id="a_gift_to_4"></div></div></fieldset>
-<fieldset class="gift-row" data-row><legend>Gift 5</legend><div class="gift-grid"><div class="field"><label for="a_gift_what_5">I give</label><input type="text" name="a_gift_what_5" id="a_gift_what_5"></div><div class="field"><label for="a_gift_to_5">To</label><input type="text" name="a_gift_to_5" id="a_gift_to_5"></div></div></fieldset>
-<fieldset class="gift-row" data-row><legend>Gift 6</legend><div class="gift-grid"><div class="field"><label for="a_gift_what_6">I give</label><input type="text" name="a_gift_what_6" id="a_gift_what_6"></div><div class="field"><label for="a_gift_to_6">To</label><input type="text" name="a_gift_to_6" id="a_gift_to_6"></div></div></fieldset>
-<fieldset class="gift-row" data-row><legend>Gift 7</legend><div class="gift-grid"><div class="field"><label for="a_gift_what_7">I give</label><input type="text" name="a_gift_what_7" id="a_gift_what_7"></div><div class="field"><label for="a_gift_to_7">To</label><input type="text" name="a_gift_to_7" id="a_gift_to_7"></div></div></fieldset>
-<fieldset class="gift-row" data-row><legend>Gift 8</legend><div class="gift-grid"><div class="field"><label for="a_gift_what_8">I give</label><input type="text" name="a_gift_what_8" id="a_gift_what_8"></div><div class="field"><label for="a_gift_to_8">To</label><input type="text" name="a_gift_to_8" id="a_gift_to_8"></div></div></fieldset>
-<fieldset class="gift-row" data-row><legend>Gift 9</legend><div class="gift-grid"><div class="field"><label for="a_gift_what_9">I give</label><input type="text" name="a_gift_what_9" id="a_gift_what_9"></div><div class="field"><label for="a_gift_to_9">To</label><input type="text" name="a_gift_to_9" id="a_gift_to_9"></div></div></fieldset>
-<fieldset class="gift-row" data-row><legend>Gift 10</legend><div class="gift-grid"><div class="field"><label for="a_gift_what_10">I give</label><input type="text" name="a_gift_what_10" id="a_gift_what_10"></div><div class="field"><label for="a_gift_to_10">To</label><input type="text" name="a_gift_to_10" id="a_gift_to_10"></div></div></fieldset>
+              <p class="sentence gift-row" data-row>I give <input type="text" name="a_gift_what_1" id="a_gift_what_1" aria-label="Gift 1: what you give" placeholder="an item, amount or property"> to <input type="text" name="a_gift_to_1" id="a_gift_to_1" aria-label="Gift 1: who receives it" placeholder="a person or organization">.</p>
+              <p class="sentence gift-row" data-row>I give <input type="text" name="a_gift_what_2" id="a_gift_what_2" aria-label="Gift 2: what you give" placeholder="an item, amount or property"> to <input type="text" name="a_gift_to_2" id="a_gift_to_2" aria-label="Gift 2: who receives it" placeholder="a person or organization">.</p>
+              <p class="sentence gift-row" data-row>I give <input type="text" name="a_gift_what_3" id="a_gift_what_3" aria-label="Gift 3: what you give" placeholder="an item, amount or property"> to <input type="text" name="a_gift_to_3" id="a_gift_to_3" aria-label="Gift 3: who receives it" placeholder="a person or organization">.</p>
+              <p class="sentence gift-row" data-row>I give <input type="text" name="a_gift_what_4" id="a_gift_what_4" aria-label="Gift 4: what you give" placeholder="an item, amount or property"> to <input type="text" name="a_gift_to_4" id="a_gift_to_4" aria-label="Gift 4: who receives it" placeholder="a person or organization">.</p>
+              <p class="sentence gift-row" data-row>I give <input type="text" name="a_gift_what_5" id="a_gift_what_5" aria-label="Gift 5: what you give" placeholder="an item, amount or property"> to <input type="text" name="a_gift_to_5" id="a_gift_to_5" aria-label="Gift 5: who receives it" placeholder="a person or organization">.</p>
+              <p class="sentence gift-row" data-row>I give <input type="text" name="a_gift_what_6" id="a_gift_what_6" aria-label="Gift 6: what you give" placeholder="an item, amount or property"> to <input type="text" name="a_gift_to_6" id="a_gift_to_6" aria-label="Gift 6: who receives it" placeholder="a person or organization">.</p>
+              <p class="sentence gift-row" data-row>I give <input type="text" name="a_gift_what_7" id="a_gift_what_7" aria-label="Gift 7: what you give" placeholder="an item, amount or property"> to <input type="text" name="a_gift_to_7" id="a_gift_to_7" aria-label="Gift 7: who receives it" placeholder="a person or organization">.</p>
+              <p class="sentence gift-row" data-row>I give <input type="text" name="a_gift_what_8" id="a_gift_what_8" aria-label="Gift 8: what you give" placeholder="an item, amount or property"> to <input type="text" name="a_gift_to_8" id="a_gift_to_8" aria-label="Gift 8: who receives it" placeholder="a person or organization">.</p>
+              <p class="sentence gift-row" data-row>I give <input type="text" name="a_gift_what_9" id="a_gift_what_9" aria-label="Gift 9: what you give" placeholder="an item, amount or property"> to <input type="text" name="a_gift_to_9" id="a_gift_to_9" aria-label="Gift 9: who receives it" placeholder="a person or organization">.</p>
+              <p class="sentence gift-row" data-row>I give <input type="text" name="a_gift_what_10" id="a_gift_what_10" aria-label="Gift 10: what you give" placeholder="an item, amount or property"> to <input type="text" name="a_gift_to_10" id="a_gift_to_10" aria-label="Gift 10: who receives it" placeholder="a person or organization">.</p>
               <button type="button" class="btn btn-secondary btn-small" data-add-row hidden>Add another gift</button>
             </fieldset>
-            <div class="field"><label for="a_residuary">The rest of my property goes to</label><p class="hint" id="a_residuary-hint">&ldquo;The rest of my property&rdquo; means everything you own that is not listed as a specific gift above.</p><textarea name="a_residuary" id="a_residuary" aria-describedby="a_residuary-hint"></textarea></div>
-            <div class="field"><label for="a_residuary_alt">If that person is not living, it goes to</label><textarea name="a_residuary_alt" id="a_residuary_alt"></textarea></div>
+            <p class="hint">&ldquo;Everything else I own&rdquo; means everything that is not listed as a specific gift above.</p>
+            <div class="sentence" data-reveal>
+              <span class="blank"><span class="words">Everything else I own goes to:</span><textarea name="a_residuary" id="a_residuary" aria-label="Who receives everything else you own" rows="3"></textarea></span>
+              <span class="blank"><span class="words">If they are not living, it goes to:</span><textarea name="a_residuary_alt" id="a_residuary_alt" aria-label="Who receives it if they are not living" rows="3"></textarea></span>
+            </div>
           </fieldset>
 
           <fieldset class="step">
             <legend>Anything else</legend>
-            <div class="field"><label for="a_additional_wishes">Anything else you want your will to say, in your own words</label><p class="hint" id="a_additional_wishes-hint">Optional. We print what you write as you wrote it.</p><textarea name="a_additional_wishes" id="a_additional_wishes" aria-describedby="a_additional_wishes-hint" rows="10"></textarea></div>
+            <p class="hint">Optional. We print what you write as you wrote it.</p>
+            <div class="sentence">
+              <span class="blank"><span class="words">I also want my will to say:</span><textarea name="a_additional_wishes" id="a_additional_wishes" aria-label="Anything else you want your will to say" rows="10"></textarea></span>
+            </div>
           </fieldset>
 
           <fieldset class="step">
             <legend>Mailing and order</legend>
-            <p class="hint">Where should we mail your will kit?</p>
-            <div class="field"><label for="full_name">Full name <span class="req">(required)</span></label><input type="text" name="full_name" id="full_name" required autocomplete="name"></div>
-            <div class="field"><label for="email">Email <span class="req">(required)</span></label><input type="email" name="email" id="email" required autocomplete="email"></div>
-            <div class="field"><label for="phone">Phone</label><input type="tel" name="phone" id="phone" autocomplete="tel"></div>
-            <div class="field"><label for="address">Mailing address <span class="req">(required)</span></label><input type="text" name="address" id="address" required autocomplete="street-address"></div>
-            <div class="field"><label for="city">City <span class="req">(required)</span></label><input type="text" name="city" id="city" required autocomplete="address-level2"></div>
-            <div class="row-2">
-              <div class="field"><label for="state">State <span class="req">(required)</span></label><input type="text" name="state" id="state" required autocomplete="address-level1"></div>
-              <div class="field"><label for="zip">ZIP <span class="req">(required)</span></label><input type="text" name="zip" id="zip" required inputmode="numeric" pattern="[0-9]{5}(-[0-9]{4})?" maxlength="10" autocomplete="postal-code" title="5-digit ZIP code"></div>
+            <p class="hint">Where should we mail your will? Every blank on this step is required.</p>
+            <div class="sentence" data-reveal>
+              <span class="blank"><span class="words">Please mail my will to</span> <input type="text" name="full_name" id="full_name" required aria-label="Full name to mail to" placeholder="full name" autocomplete="name"></span>
+              <span class="blank"><span class="words">at</span> <input type="text" name="address" id="address" required aria-label="Mailing address" placeholder="street address" autocomplete="street-address">,</span>
+              <span class="blank"><input type="text" name="city" id="city" required aria-label="City" placeholder="city" autocomplete="address-level2">,</span>
+              <span class="blank"><input type="text" name="state" id="state" required aria-label="State" placeholder="state" autocomplete="address-level1"></span>
+              <span class="blank"><input type="text" name="zip" id="zip" required aria-label="ZIP code" placeholder="ZIP" inputmode="numeric" pattern="[0-9]{5}(-[0-9]{4})?" maxlength="10" autocomplete="postal-code" title="5-digit ZIP code">.</span>
+              <span class="blank"><span class="words">My email is</span> <input type="email" name="email" id="email" required aria-label="Email" placeholder="email address" autocomplete="email"></span>
+              <span class="blank"><span class="words">and my phone number is</span> <input type="tel" name="phone" id="phone" required aria-label="Phone number" placeholder="phone number" autocomplete="tel">.</span>
             </div>
             <div class="notice"><p data-public-only>The Last Forever plan, $874: your will mailed to you, the Will Vault for a secure scanned copy, and one free reprint if you change your will within a year. After you send your answers, we email you a secure link to pay.</p><p data-member-only hidden>Member price for <span data-org-name>your group</span>: $100 for your will, mailed to you with easy-to-follow signing instructions. After you send your answers, we email you a secure link to pay.</p></div>
             <fieldset class="group">
@@ -140,6 +150,7 @@
               <div class="field"><label class="check" for="ack-legal"><input id="ack-legal" name="acknowledged" type="checkbox" value="yes" required data-nosave><span>I understand In Order Estate is not a law firm, does not give legal advice, and this is not a substitute for the advice of an attorney. <span class="req">(required)</span></span></label></div>
               <div class="field"><label class="check" for="ack-own"><input id="ack-own" name="acknowledged" type="checkbox" value="yes" required data-nosave><span>The answers are my own words and choices. <span class="req">(required)</span></span></label></div>
             </fieldset>
+            <div class="field"><label class="check" for="share_consent"><input id="share_consent" name="share_consent" type="checkbox" value="yes" data-nosave><span>Optional: share my name, phone number, email and mailing address with In Order Estate's partners, such as home cleanout companies, life insurance companies and health care providers, so they can contact me about their services by phone, text or email, including automated calls and texts. My will answers are never shared. I do not need to agree to this to order. <a href="/privacy/#sharing">How sharing works</a></span></label></div>
           </fieldset>
 
           <fieldset class="step">
@@ -193,6 +204,7 @@
             <li><a href="/accessibility/">Accessibility</a></li>
             <li><a href="/terms/">Terms</a></li>
             <li><a href="/privacy/">Privacy</a></li>
+            <li><a href="/privacy/#choices">Your privacy choices</a></li>
           </ul>
         </div>
       </div>
