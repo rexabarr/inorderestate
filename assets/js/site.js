@@ -2,7 +2,18 @@ const CONFIG = {
   PHONE: "(000) 000-0000",
   EMAIL: "info@inorderestate.com",
   WEBHOOK_URL: "https://hook.us1.make.com/dwx16lhy53ikb5w11fp2l2b8lru0dpie",
-  PAY_LINK: "",
+  PAY_LINK: "",        // checkout link for the $874 Last Forever plan
+  MEMBER_PAY_LINK: "", // checkout link for the $100 member price
+};
+
+// Member groups (churches, community centers). Key = the code in their link, /g/<code>/.
+// To add a group: add a line here, then copy /g/example/ to /g/<code>/ and change data-org on its <body>.
+const ORGS = {
+  example: "Example Community Church",
+};
+const PLANS = {
+  public: { price: "$874", product: "last-forever" },
+  member: { price: "$100", product: "member-kit" },
 };
 
 const post = (url, body) => fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body });
@@ -13,6 +24,22 @@ const store = {
   del: (k) => { try { localStorage.removeItem(k); } catch {} },
 };
 const el = (tag, props) => Object.assign(document.createElement(tag), props);
+
+// A member link (/g/<code>/ or ?org=<code>) is remembered on this device, so the member price
+// follows them to the will builder. shortcut: anyone who learns a code can use it; add a
+// member code check if that becomes a problem.
+const orgCode = (() => {
+  const fromPage = document.body.dataset.org || new URLSearchParams(location.search).get("org");
+  if (fromPage && ORGS[fromPage]) store.set("ioe-org", fromPage);
+  const saved = store.get("ioe-org");
+  return saved && ORGS[saved] ? saved : null;
+})();
+const plan = orgCode ? PLANS.member : PLANS.public;
+document.querySelectorAll("[data-org-name]").forEach((n) => { if (orgCode) n.textContent = ORGS[orgCode]; });
+document.querySelectorAll("[data-price]").forEach((n) => { n.textContent = plan.price; });
+document.querySelectorAll("[data-org-link]").forEach((n) => { if (orgCode) n.textContent = `${location.host}/g/${orgCode}/`; });
+document.querySelectorAll("[data-member-only]").forEach((n) => { n.hidden = !orgCode; });
+document.querySelectorAll("[data-public-only]").forEach((n) => { n.hidden = !!orgCode; });
 
 // Text size control. The saved size is applied before paint by the inline script in each page's head.
 document.querySelectorAll(".text-size").forEach((group) => {
@@ -285,11 +312,10 @@ document.querySelectorAll("form[data-source]").forEach((form) => {
   const succeed = (data) => {
     if (form.dataset.save) store.del(form.dataset.save);
     if ("pay" in form.dataset) {
-      const vault = !!data && data.product === "will-kit+vault";
-      // PAY_LINK is a fixed $99 link, so a Vault order always gets an emailed link for the $624 total.
-      return CONFIG.PAY_LINK && !vault
-        ? done("Thank you. Next step: pay $99 securely.", { href: CONFIG.PAY_LINK, label: "Pay $99 securely", blank: true })
-        : done(`Thank you. We'll email you a secure link to pay ${vault ? "$624" : "$99"}, then send your will to print.`);
+      const link = orgCode ? CONFIG.MEMBER_PAY_LINK : CONFIG.PAY_LINK;
+      return link
+        ? done(`Thank you. Next step: pay ${plan.price} securely.`, { href: link, label: `Pay ${plan.price} securely`, blank: true })
+        : done(`Thank you. We'll email you a secure link to pay ${plan.price}, then send your will to print.`);
     }
     done(form.dataset.success || "Thank you. We received your request and will be in touch soon.");
   };
@@ -312,10 +338,7 @@ document.querySelectorAll("form[data-source]").forEach((form) => {
       Object.keys(data).filter((k) => k.startsWith("a_")).forEach((k) => { answers[k.slice(2)] = data[k]; delete data[k]; });
       data.answers = JSON.stringify(answers);
     }
-    if (form.elements.product_vault) {
-      data.product = data.product_vault ? "will-kit+vault" : "will-kit";
-      delete data.product_vault;
-    }
+    if ("pay" in form.dataset) data.product = orgCode ? `${plan.product}:${orgCode}` : plan.product;
 
     button.disabled = true;
     status.classList.remove("error");
